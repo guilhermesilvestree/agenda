@@ -1,0 +1,389 @@
+:root {
+    --primary-color: #007bff;
+    --dark-grey: #343a40;
+    --font-family: 'Poppins', sans-serif;
+    --border-color: rgba(0, 0, 0, 0.1); /* CORREÇÃO: Esta linha foi adicionada de volta */
+    
+    /* Variáveis para customizar o FullCalendar */
+    --fc-border-color: rgba(0, 0, 0, 0.1);
+    --fc-daygrid-day-bg-color: transparent;
+    --fc-list-event-hover-bg-color: rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Fundo gradiente essencial para o efeito de vidro */
+    background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+    color: #333;
+    overflow: hidden; /* Evita scroll da página inteira */
+}
+
+/* --- ESTILOS MODERNOS PARA A BARRA DE ROLAGEM --- */
+
+/* Para navegadores baseados em WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 0px; /* Largura da barra de rolagem */
+  height: 0px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Fundo da trilha transparente */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3); /* Cor do "polegar" da barra */
+  border-radius: 10px; /* Bordas arredondadas */
+  border: 0px solid transparent; /* Cria um preenchimento interno */
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.5); /* Cor ao passar o mouse */
+}
+
+/* Para Firefox */
+* {
+  scrollbar-width: thin; /* Deixa a barra fina */
+  scrollbar-color: rgba(0, 0, 0, 0.3) transparent; /* Cor do polegar e da trilha */
+}
+
+.main-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    max-width: 1600px;
+    height: 90vh;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    overflow: hidden;
+}
+
+/* --- BARRA LATERAL --- */
+.sidebar {
+    width: 340px;
+    background-color: rgba(248, 249, 250, 0.7);
+    padding: 2.5rem 2rem;
+    overflow-y: auto;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    scrollbar-gutter: stable; /* <-- Adicione esta linha */
+}
+
+.sidebar h2 {
+    color: var(--dark-grey);
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+.form-group label i {
+    color: var(--primary-color); 
+    opacity: 0.8;
+}
+
+.checkbox-label {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--main-text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="datetime-local"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.2s;
+    font-family: var(--font-family);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+button[type="submit"],
+#ai-analysis {
+    width: 100%;
+    padding: 0.9rem;
+    background: var(--dark-grey);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+button[type="submit"]:hover {
+    background: #495057;
+    transform: translateY(-2px);
+}
+
+/* --- CONTEÚDO PRINCIPAL (COM NOVO DESIGN) --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 2.5rem;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: transparent; /* Remove fundo da barra superior */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Linha sutil */
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+}
+
+.task-info {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark-grey);
+}
+
+#task-count {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--dark-grey);
+}
+
+.user-photo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#ai-analysis {
+    width: auto;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--dark-grey);
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+#ai-analysis:hover{
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+#calendar {
+    flex-grow: 1;
+    height: 100%;
+}
+
+/* --- CUSTOMIZAÇÃO FULLCALENDAR --- */
+.fc {
+    height: 100%;
+}
+
+.fc-button {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    color: var(--dark-grey) !important;
+    text-transform: capitalize !important;
+    box-shadow: none !important;
+}
+
+.fc-button-primary:hover {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.fc-button-primary:not(:disabled).fc-button-active,
+.fc-button-primary:not(:disabled).fc-button-active:focus {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.fc-toolbar-title {
+    color: var(--dark-grey);
+    font-weight: 600;
+}
+
+.fc-col-header-cell-cushion { /* Dias da semana */
+    font-weight: 600;
+    color: #6c757d;
+    text-decoration: none !important;
+}
+
+.fc-daygrid-day-number {
+    text-decoration: none !important;
+    color: #6c757d;
+}
+
+.fc-day-today {
+    background-color: rgba(0, 123, 255, 0.08) !important;
+}
+
+.fc-event {
+    border-radius: 5px !important;
+    padding: 3px 5px !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+/* --- SELETORES DE ÍCONE E COR --- */
+.selector-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Cole esta regra atualizada no seu CSS */
+.icon-option {
+    font-size: 1.1rem;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--dark-grey);
+}
+
+/* Adicione esta nova regra para o ícone interno */
+.icon-option i {
+    pointer-events: none; /* Isso garante que o clique seja sempre na span */
+}
+
+/* Adicione estas classes ao final do seu style.css */
+
+.form-group-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 123, 255, 0.05);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 28px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+.icon-option:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+.icon-option.selected {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.color-swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.color-swatch.selected {
+    border-color: var(--sidebar-bg);
+    box-shadow: 0 0 0 3px var(--dark-grey);
+    transform: scale(1.1);
+}

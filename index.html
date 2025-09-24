@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Tarefas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css' rel='stylesheet' />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="app-container">
+            <div class="sidebar">
+                <h2>Criar Tarefa</h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-name"><i class="fas fa-pen-to-square"></i> Nome da Tarefa *</label>
+                        <input type="text" id="task-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-desc"><i class="fas fa-align-left"></i> Descrição</label>
+                        <textarea id="task-desc"></textarea>
+                    </div>
+                    <div class="form-group form-group-inline">
+                            <label for="no-time"><i class="fas fa-clock"></i> Sem Horário Definido</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="no-time">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    <div class="time-inputs">
+                        <div class="form-group">
+                            <label for="start-time"><i class="fas fa-play"></i> Início</label>
+                            <input type="datetime-local" id="start-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="end-time"><i class="fas fa-stop"></i> Fim</label>
+                            <input type="datetime-local" id="end-time">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-icons"></i> Ícone</label>
+                        <div id="icon-selector" class="selector-container">
+                            <span class="icon-option" data-icon="fas fa-briefcase"><i class="fas fa-briefcase"></i></span>
+                            <span class="icon-option" data-icon="fas fa-check"><i class="fas fa-check"></i></span>
+                            <span class="icon-option" data-icon="fas fa-book-open"><i class="fas fa-book-open"></i></span>
+                            <span class="icon-option" data-icon="fas fa-person-running"><i class="fas fa-person-running"></i></span>
+                            <span class="icon-option" data-icon="fas fa-comments"><i class="fas fa-comments"></i></span>
+                            <span class="icon-option" data-icon="fas fa-star"><i class="fas fa-star"></i></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-palette"></i> Cor</label>
+                        <div id="color-selector" class="selector-container">
+                            <span class="color-swatch" data-color="#3788d8" style="background-color:#3788d8"></span>
+                            <span class="color-swatch" data-color="#28a745" style="background-color:#28a745"></span>
+                            <span class="color-swatch" data-color="#dc3545" style="background-color:#dc3545"></span>
+                            <span class="color-swatch" data-color="#ffc107" style="background-color:#ffc107"></span>
+                            <span class="color-swatch" data-color="#6f42c1" style="background-color:#6f42c1"></span>
+                            <input type="color" id="custom-color-picker" value="#6c757d">
+                        </div>
+                    </div>
+                    <button type="submit">Adicionar Tarefa</button>
+                </form>
+            </div>
+            <div class="main-content">
+                 <div class="top-bar">
+                    <div class="task-info">
+                        <span id="task-count">0</span> Tarefas
+                    </div>
+                    <button id="ai-analysis">Análise com IA</button>
+                     <div class="user-info">
+                        <span class="user-name">Usuário</span>
+                        <img src="https://i.pravatar.cc/40" alt="Foto do Usuário" class="user-photo">
+                    </div>
+                </div>
+                <div id="calendar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
